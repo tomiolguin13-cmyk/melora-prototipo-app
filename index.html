@@ -20680,7 +20680,7 @@ window.__u3=(()=>{
    // aro de progreso: las partes verdes del círculo
    W.arc=[...w.querySelectorAll('path')].filter(p=>{const o=loc(p,k);return o.x>40&&o.x<120&&o.y>240&&o.y<320&&/149, 209, 44/.test(fill(p))});
    // la isla de arriba flota igual que la del Mundo 1
-   {const isl=[...w.children].find(g=>{let o;try{o=loc(g,k)}catch(e){return false}return g.tagName==='g'&&o.x>150&&o.y<130&&o.w>100&&o.w<170&&o.h>90&&o.h<170});
+   {const isl=[...w.querySelectorAll('g')].find(g=>{let o;try{o=loc(g,k)}catch(e){return false}return o.x>150&&o.y<130&&o.w>100&&o.w<170&&o.h>90&&o.h<170});   /* la isla se busca a cualquier profundidad: no depende de cómo esté agrupado el tablero */
     if(isl&&isl.animate){W.isl=isl.animate([{translate:'0px 0px',easing:'cubic-bezier(.37,0,.63,1)'},{translate:'1.6px -5.5px',easing:'cubic-bezier(.37,0,.63,1)'},{translate:'0px 0px'}],{duration:4200,iterations:Infinity,easing:'linear'});W.isl.pause()}}
    // puntitos de las lecciones (de arriba hacia abajo): colores del tablero = nivel 1 completado
    W.nodes=[...w.querySelectorAll('circle')].map(c=>[c,loc(c,k)]).filter(([c,o])=>o.x<40&&Math.abs(o.w-28)<4&&o.y>330).sort((a,b)=>a[1].y-b[1].y).map(([c])=>({c,f0:fill(c)}));
