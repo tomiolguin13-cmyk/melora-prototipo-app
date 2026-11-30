@@ -20408,7 +20408,7 @@ const LAND=['practica','fin','t1','t2','t3','t4','cd3','cd2','cd1'];
 function go(k,push){if(k==='practica'&&!window.__fromCd)k='t1';if(k==='omit'){if(cur==='t1'&&window.__cd&&window.__tut&&__tut.downPage()<2.45){__tut.skip();__cd.run(true)}return}if(k==='cd3'){if(cur==='t1'&&window.__tut&&__tut.page()>=3.9&&window.__cd)__cd.run();return}   // Comenzar: la cuenta regresiva ocurre en la misma pantalla
     // antes de la práctica va el tutorial
  if(k==='m1'||k==='m1b'||k==='m1c')k=mundoKey();if(k==='m1modal'){if(seen.w)k=mundoKey();else seen.w=1}if(k==='m3modal'){if(seen.w3)k='m3';else seen.w3=1}   // la bienvenida sale solo la primera vez que se toca el mundo
- if(k==='fin'){DONE[4]=true;if(window.__litStars)STARS[4]=__litStars()}if(k==='tuner')k='tunerOff';if(k==='camino')k=seen.c?'mapa':'cf';   // la bienvenida se quitó del tablero: entra directo a ¿Cómo funciona?if(k==='comunidad')k=seen.m?'comHub':'comW';
+ if(k==='fin'){DONE[4]=true;if(window.__litStars)STARS[4]=__litStars()}if(k==='tuner')k='tunerOff';if(k==='camino')k=seen.c?'mapa':'cw';if(k==='comunidad')k=seen.m?'comHub':'comW';
  if(push){if(['inicio','tunerOff','camino','comunidad'].includes(k)||k==='canciones'&&cur==='inicio')hist=[];if(['canciones','mundo','foro','i1','u2a','u3a'].includes(k))hist.push(cur)}
  if(k==='mapa')seen.c=1;if(k==='comHub')seen.m=1;if(k===cur)return;show(k)}
 function rotFit(x,y,w,h,app){
