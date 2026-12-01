@@ -325,8 +325,8 @@ class Component extends DCLogic {
       const hecho = i < etapa || (i === 3 && completo), actual = i === etapa && !hecho;
       return {
         hecho, linea: i > 0,
-        lineaStyle: 'width: clamp(28px, 7vw, 80px); height: 3px; background: ' + (i <= etapa ? V : '#d3d3d3'),
-        style: 'width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' +
+        lineaStyle: 'width: 59px; height: 3px; margin: 0 5px; border-radius: 2px; flex: none; background: ' + (i <= etapa ? V : '#d3d3d3'),
+        style: 'width: 22px; height: 22px; flex: none; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' +
           (hecho ? 'background: ' + V : actual ? 'background: #d3d3d3' : 'background: #d3d3d3')
       };
     });
