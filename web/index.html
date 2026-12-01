@@ -195,9 +195,8 @@ a{color:#ffffff}a:hover{color:#efe3f7}
               </sc-for>
             </div>
             <div style="display: flex; align-items: center; justify-content: flex-end">
-                <button class="btn3d" type="button" onClick="{{siguiente}}" style="display: flex; align-items: center; gap: 14px; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff; background: #96c236; border: 0; border-radius: 999px; padding: 8px 8px 8px 30px; box-shadow: 0 4px 0 #6f9424; cursor: pointer; {{bSig}}">
+                <button class="btn3d" type="button" onClick="{{siguiente}}" style="min-width: 200px; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff; background: #95d12c; border: 0; border-radius: 999px; padding: 11px 34px; box-shadow: 0 4px 0 #429e1d; cursor: pointer; {{bSig}}">
                   Siguiente
-                  <span style="width: 34px; height: 34px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#6f9424" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l6 6-6 6"></path><path d="M13 6l6 6-6 6"></path></svg></span>
                 </button>
             </div>
           </div>
@@ -220,7 +219,7 @@ a{color:#ffffff}a:hover{color:#efe3f7}
                 </li>
               </sc-for>
             </ul>
-            <button class="btn3d" type="button" style="align-self: flex-end; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff; background: #96c236; border: 0; border-radius: 999px; padding: 11px 34px; box-shadow: 0 4px 0 #6f9424; cursor: pointer">Completado</button>
+            <button class="btn3d" type="button" style="align-self: flex-end; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff; min-width: 200px; background: #95d12c; border: 0; border-radius: 999px; padding: 11px 34px; box-shadow: 0 4px 0 #429e1d; cursor: pointer">Completado</button>
           </div>
         </sc-if>
       </div>
@@ -296,7 +295,7 @@ class Component extends DCLogic {
     }, 70);
   }
   renderVals() {
-    const s = this.state, V = '#743c8c';
+    const s = this.state, V = '#60229e';
     const anim = (id, chico) => s.bump === id ? 'animation: boing' + (chico ? 'c' : '') + ((s.bn || 0) % 2) + ' .42s ease-in-out' : '';
     const IMG = { criolla: 'img/g-criolla.webp', acustica: 'img/g-acustica.webp', electrica: 'img/g-electrica.webp' };
     const OBJ = [{ id: 'primeras', t: 'Aprender mis primeras canciones' }, { id: 'riffs', t: 'Tocar riffs y solos' }, { id: 'acompanar', t: 'Acompañar canciones' }, { id: 'teoria', t: 'Entender teoría musical' }];
@@ -323,9 +322,9 @@ class Component extends DCLogic {
       const hecho = i < etapa || (i === 3 && completo), actual = i === etapa && !hecho;
       return {
         hecho, linea: i > 0,
-        lineaStyle: 'width: clamp(28px, 7vw, 80px); height: 3px; background: ' + (i <= etapa ? V : '#e3dde8'),
+        lineaStyle: 'width: clamp(28px, 7vw, 80px); height: 3px; background: ' + (i <= etapa ? V : '#d3d3d3'),
         style: 'width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; ' +
-          (hecho ? 'background: ' + V : actual ? 'background: #ffffff; border: 3px solid ' + V : 'background: #d9d6dd')
+          (hecho ? 'background: ' + V : actual ? 'background: #d3d3d3' : 'background: #d3d3d3')
       };
     });
     const pct = s.pct || 0;
