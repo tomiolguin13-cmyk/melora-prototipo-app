@@ -208,8 +208,8 @@ a{color:#ffffff}a:hover{color:#efe3f7}
           <div style="display: flex; flex-direction: column; align-items: center; gap: 22px">
             <h1 style="margin: 0; font-size: clamp(28px, 3.2vw, 40px); font-weight: 600; text-align: center">Analizando tus respuestas...</h1>
             <div style="display: flex; align-items: center; gap: 14px; width: 100%; max-width: 460px">
-              <div style="flex: 1; height: 16px; border-radius: 8px; background: #d3d3d3; overflow: hidden"><div style="{{barraStyle}}"></div></div>
-              <span style="font-weight: 600; font-size: 18px; min-width: 48px; text-align: right">{{pctLabel}}</span>
+              <div style="flex: 1; height: 22px; border-radius: 999px; background: #d3d3d3; overflow: hidden"><div style="{{barraStyle}}"><div style="position: absolute; left: 9px; right: 9px; top: 4px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.45)"></div></div></div>
+              <span style="font-weight: 500; font-size: 18px; color: #686868; min-width: 48px; text-align: right">{{pctLabel}}</span>
             </div>
             <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: left; width: 100%; max-width: 460px">
               <sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
@@ -402,7 +402,7 @@ class Component extends DCLogic {
         if (!s.resp[paso]) return;
         this.boing('sig', () => { if (paso < 2) this.setState({ paso: paso + 1, error: false }); else this.analizar(); });
       },
-      barraStyle: 'height: 100%; border-radius: 8px; background: #95d12c; width: ' + pct + '%',
+      barraStyle: 'position: relative; height: 100%; border-radius: 999px; background: #95d12c; min-width: ' + (pct > 0 ? '22px' : '0') + '; width: ' + pct + '%; overflow: hidden',
       pctLabel: pct + '%', checks, listo: completo, noListo: !completo,
       verResultado: () => this.setState({ vista: 'resultado' }),
       nivel: NIV[0], ruta: RUTA, guitarra: GTR,
